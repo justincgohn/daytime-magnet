@@ -1,0 +1,1 @@
+"""Daytime Magnet data pipeline."""

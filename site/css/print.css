@@ -1,0 +1,312 @@
+/* House kit: print and Save as PDF.
+   Letter paper, 0.6 in margins, always light. Navigation and controls are
+   hidden. Source lines, the citation and the byline stay. */
+
+@page {
+  size: letter;
+  margin: 0.6in;
+}
+
+:root {
+  --paper: #ffffff;
+  --ink: #1b1a17;
+  --ink-muted: #5e5a52;
+  --ink-faint: #8a8478;
+  --rule: #d9d1c2;
+  --accent: #9c2f1f;
+  --compare: #2f5d7c;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 10.5pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  max-width: none;
+  padding: 0;
+}
+
+.skip-link,
+.site-nav,
+.controls,
+.no-print,
+button,
+select,
+input {
+  display: none !important;
+}
+
+.topline {
+  padding-top: 0;
+}
+
+.masthead {
+  padding-top: 8pt;
+}
+
+.print-only {
+  display: inline !important;
+}
+
+.masthead-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wordmark {
+  font-size: 24pt;
+}
+
+.masthead .dek {
+  font-size: 11pt;
+  max-width: none;
+}
+
+main {
+  padding: 14pt 0 0;
+}
+
+.figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.exhibit,
+.data-table tr,
+.source-line,
+.figures {
+  break-inside: avoid;
+}
+
+/* A source line never starts a page: it stays with the chart or table above. */
+.source-line {
+  break-before: avoid;
+}
+
+.exhibit-title,
+h2,
+h3 {
+  break-after: avoid;
+}
+
+.exhibit {
+  margin-bottom: 18pt;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Spell out the byline link so the printed page says where it came from. */
+.byline a::after {
+  content: " (justingohn.com)";
+  font-weight: 400;
+}
+
+/* Wide tables print in full instead of scrolling. */
+.table-scroll {
+  overflow: visible;
+}
+
+/* A compact footer, kept whole. */
+.site-footer {
+  padding: 6pt 0 0;
+  font-size: 8.5pt;
+  line-height: 1.35;
+  break-inside: avoid;
+}
+
+.site-footer p {
+  margin-bottom: 2pt;
+}
+
+main > .cite-box {
+  margin-bottom: 10pt;
+  padding-top: 8pt;
+}
+
+.cite-box .exhibit-title {
+  font-size: 12pt;
+  margin-bottom: 4pt;
+}
+
+.cite-text {
+  font-size: 9.5pt;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* ---------- Daytime Magnet ---------- */
+
+/* The light class colors, even when the screen is in dark mode. */
+:root {
+  --draw: #9c2f1f;
+  --bed: #2f5d7c;
+  --even: #e3daca;
+  --na: #8a8478;
+  --bed-2: #2f5d7c;
+  --bed-1: #8db0c8;
+  --draw-1: #d98e78;
+  --draw-2: #9c2f1f;
+  --out-0: #e2e8e8;
+  --out-1: #aec4d2;
+  --out-2: #7da1b9;
+  --out-3: #4d7895;
+  --out-4: #24475f;
+}
+
+.map-box {
+  aspect-ratio: 975 / 610;
+  break-inside: avoid;
+  max-width: 6.2in;
+  margin: 0 auto;
+}
+
+/* Rows in the ranked lists are buttons on screen. In
+   print they are data, so they show as plain text. */
+.rank-row {
+  display: grid !important;
+}
+
+.table-place,
+.sort-button {
+  display: inline !important;
+}
+
+/* Key figures on the printed page: three across. Six fill two rows, seven
+   put jobs alone on top (from base.css), and five use two
+   columns under that top figure. */
+.detail-figures[data-count="5"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* A printed detail is the detail alone: the national lede, the county map
+   and the ranked lists drop out, so the place's own exhibits start page one. */
+main:has(#detail:not([hidden])) > .lede,
+main:has(#detail:not([hidden])) > .lede-link,
+main:has(#detail:not([hidden])) > .map-exhibit,
+main:has(#detail:not([hidden])) > #lists {
+  display: none !important;
+}
+
+/* Controls the base rules miss: the time slider, the play button, the map
+   zoom, the back link and the copy and print buttons. The year readout and
+   the class legend stay, so the printed map says what it shows. */
+.map-play,
+.map-slider-label,
+.map-range-end,
+.map-zoom,
+.detail-back,
+.cite-actions,
+.link-note,
+.load-status {
+  display: none !important;
+}
+
+.map-time {
+  display: block;
+  margin: 4pt 0 0;
+}
+
+.map-readout {
+  font-size: 10pt;
+}
+
+.map-scale-row,
+.map-classes-wrap {
+  break-inside: avoid;
+}
+
+/* A printed detail is one exhibit page: the head, the figures and each chart
+   kept whole, one chart per row at full width. */
+.detail-head,
+.detail-figures,
+.detail-exhibit,
+.chart-box,
+.chart-key {
+  break-inside: avoid;
+}
+
+.detail-exhibit {
+  margin-bottom: 14pt;
+}
+
+.detail-name {
+  font-size: 20pt;
+}
+
+/* Open and closed sections print in full. */
+details > summary {
+  list-style: none;
+}
+
+details:not([open]) > :not(summary) {
+  display: none;
+}
+
+/* The methodology page: tables kept whole, the contents list dropped. */
+.toc {
+  display: none !important;
+}
+
+/* The methodology page in print: the text runs the full page width, a
+   little smaller and tighter, so it fits in fewer pages. */
+.prose {
+  max-width: none;
+  font-size: 10pt;
+  line-height: 1.42;
+}
+
+.prose p,
+.prose li {
+  orphans: 3;
+  widows: 3;
+}
+
+.prose p {
+  margin-bottom: 6pt;
+}
+
+.prose li {
+  margin-bottom: 2pt;
+}
+
+.prose h2 {
+  margin: 14pt 0 6pt;
+  padding-top: 4pt;
+  font-size: 14pt;
+}
+
+.prose h3 {
+  margin: 10pt 0 4pt;
+  font-size: 11.5pt;
+}
+
+.prose .data-table {
+  font-size: 9pt;
+}
+
+.data-table,
+.source-item,
+blockquote {
+  break-inside: avoid;
+}
+
+/* #detail is a container for the detail exhibits, not one exhibit: it may
+   break between them. */
+#detail.exhibit {
+  break-inside: auto;
+  margin-bottom: 0;
+}
+
+/* Charts are drawn at screen width. In print they scale to the page and are
+   capped in height so a chart fits beside the figures above it. */
+.chart-box svg {
+  width: 100%;
+  height: auto;
+  max-height: 2.6in;
+}

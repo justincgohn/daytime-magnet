@@ -1,0 +1,85 @@
+SUMLEV,STATE,COUNTY,STNAME,CTYNAME,YEAR,POPESTIMATE
+50,1,1,Alabama,Autauga County,1,54582
+50,1,1,Alabama,Autauga County,2,54828
+50,1,1,Alabama,Autauga County,3,55564
+50,1,1,Alabama,Autauga County,4,55574
+50,1,1,Alabama,Autauga County,5,55619
+50,1,1,Alabama,Autauga County,6,56062
+50,1,1,Alabama,Autauga County,7,56311
+50,1,1,Alabama,Autauga County,8,56979
+50,1,1,Alabama,Autauga County,9,57393
+50,1,1,Alabama,Autauga County,10,57747
+50,1,1,Alabama,Autauga County,11,58251
+50,1,1,Alabama,Autauga County,12,58814
+50,2,63,Alaska,Chugach Census Area,1,6684
+50,2,63,Alaska,Chugach Census Area,2,6726
+50,2,63,Alaska,Chugach Census Area,3,6855
+50,2,63,Alaska,Chugach Census Area,4,6916
+50,2,63,Alaska,Chugach Census Area,5,7018
+50,2,63,Alaska,Chugach Census Area,6,6895
+50,2,63,Alaska,Chugach Census Area,7,6863
+50,2,63,Alaska,Chugach Census Area,8,6944
+50,2,63,Alaska,Chugach Census Area,9,6975
+50,2,63,Alaska,Chugach Census Area,10,7017
+50,2,63,Alaska,Chugach Census Area,11,7104
+50,2,63,Alaska,Chugach Census Area,12,7107
+50,2,66,Alaska,Copper River Census Area,1,2952
+50,2,66,Alaska,Copper River Census Area,2,2956
+50,2,66,Alaska,Copper River Census Area,3,2957
+50,2,66,Alaska,Copper River Census Area,4,2925
+50,2,66,Alaska,Copper River Census Area,5,2915
+50,2,66,Alaska,Copper River Census Area,6,2807
+50,2,66,Alaska,Copper River Census Area,7,2731
+50,2,66,Alaska,Copper River Census Area,8,2707
+50,2,66,Alaska,Copper River Census Area,9,2666
+50,2,66,Alaska,Copper River Census Area,10,2629
+50,2,66,Alaska,Copper River Census Area,11,2603
+50,2,66,Alaska,Copper River Census Area,12,2616
+50,9,1,Connecticut,Fairfield County,1,916910
+50,9,1,Connecticut,Fairfield County,2,919717
+50,9,1,Connecticut,Fairfield County,3,929832
+50,9,1,Connecticut,Fairfield County,4,938418
+50,9,1,Connecticut,Fairfield County,5,944702
+50,9,1,Connecticut,Fairfield County,6,950424
+50,9,1,Connecticut,Fairfield County,7,952611
+50,9,1,Connecticut,Fairfield County,8,953776
+50,9,1,Connecticut,Fairfield County,9,954174
+50,9,1,Connecticut,Fairfield County,10,956966
+50,9,1,Connecticut,Fairfield County,11,957231
+50,9,1,Connecticut,Fairfield County,12,957430
+50,46,102,South Dakota,Oglala Lakota County,1,13586
+50,46,102,South Dakota,Oglala Lakota County,2,13626
+50,46,102,South Dakota,Oglala Lakota County,3,13847
+50,46,102,South Dakota,Oglala Lakota County,4,13951
+50,46,102,South Dakota,Oglala Lakota County,5,14001
+50,46,102,South Dakota,Oglala Lakota County,6,14048
+50,46,102,South Dakota,Oglala Lakota County,7,14155
+50,46,102,South Dakota,Oglala Lakota County,8,14178
+50,46,102,South Dakota,Oglala Lakota County,9,14104
+50,46,102,South Dakota,Oglala Lakota County,10,13996
+50,46,102,South Dakota,Oglala Lakota County,11,13804
+50,46,102,South Dakota,Oglala Lakota County,12,13673
+50,48,453,Texas,Travis County,1,1024314
+50,48,453,Texas,Travis County,2,1030284
+50,48,453,Texas,Travis County,3,1061125
+50,48,453,Texas,Travis County,4,1095951
+50,48,453,Texas,Travis County,5,1120950
+50,48,453,Texas,Travis County,6,1150585
+50,48,453,Texas,Travis County,7,1177747
+50,48,453,Texas,Travis County,8,1203597
+50,48,453,Texas,Travis County,9,1224257
+50,48,453,Texas,Travis County,10,1243148
+50,48,453,Texas,Travis County,11,1269593
+50,48,453,Texas,Travis County,12,1290185
+50,51,19,Virginia,Bedford County,1,74928
+50,51,19,Virginia,Bedford County,2,75023
+50,51,19,Virginia,Bedford County,3,75513
+50,51,19,Virginia,Bedford County,4,75679
+50,51,19,Virginia,Bedford County,5,76081
+50,51,19,Virginia,Bedford County,6,76912
+50,51,19,Virginia,Bedford County,7,77477
+50,51,19,Virginia,Bedford County,8,77815
+50,51,19,Virginia,Bedford County,9,78202
+50,51,19,Virginia,Bedford County,10,78839
+50,51,19,Virginia,Bedford County,11,79121
+50,51,19,Virginia,Bedford County,12,79465

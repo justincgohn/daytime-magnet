@@ -1,0 +1,119 @@
+{
+  "about": "Hand-computed cases for pipeline/dm/measure.py and site/js/measure.js. FIPS codes are 5-digit strings. Year keys are strings. null means not available. Compare floats to 1e-9. Commute in = jobs - internal. Commute out = working residents - internal. Workday change = commute in - commute out. Per 100 residents = change / population x 100, null when population is null or 0. Jobs per working resident = jobs / working residents, null when working residents is 0. Share working outside = (working residents - internal) / working residents x 100, in percent, null when working residents is 0. Change classes use cuts [-15, -5, 5, 15]: Strong bedroom is below -15, Bedroom is from -15 up to but not including -5, About even is the closed band from -5 to 5, Draw is above 5 up to and including 15, Strong draw is above 15. A value on a cut goes to the class nearer zero. Outside classes use breaks [30, 45, 60, 75]. A value on a break goes to the lower class, the class nearer zero: 30 is class 0 and 30.000001 is class 1. Pairs are [work_fips, home_fips, workers]. Main files hold pairs inside one state. Aux files hold pairs whose home is in another state, so a cross-state pair appears once. In a year when a state has no file, every pair whose home or work county is in that state is dropped, and counties in that state get null totals. Top flows leave out the county itself, sort by workers descending, then by FIPS ascending. ms_share is the share of a county's out-commuters who worked in Michigan in 2021, plus the share who worked in Alaska in 2016. Each share uses that year's out-commuters. A county inside the state counts 0 for that state. No out-commuters gives 0.",
+  "change_cuts": [-15, -5, 5, 15],
+  "outside_cuts": [30, 45, 60, 75],
+  "class_labels": ["Strong bedroom", "Bedroom", "About even", "Draw", "Strong draw"],
+  "counties": [
+    {
+      "name": "draw",
+      "inputs": {"j": 60000, "r": 40000, "i": 30000, "pop": 100000},
+      "expected": {"cin": 30000, "cout": 10000, "change": 20000, "per100": 20.0, "jobs_per_res": 1.5, "outside_share": 25.0, "cls": 4, "outside_cls": 0}
+    },
+    {
+      "name": "bedroom",
+      "inputs": {"j": 8000, "r": 30000, "i": 6000, "pop": 60000},
+      "expected": {"cin": 2000, "cout": 24000, "change": -22000, "per100": -36.666666666666664, "jobs_per_res": 0.26666666666666666, "outside_share": 80.0, "cls": 0, "outside_cls": 4}
+    },
+    {
+      "name": "about_even",
+      "inputs": {"j": 10000, "r": 10500, "i": 7000, "pop": 25000},
+      "expected": {"cin": 3000, "cout": 3500, "change": -500, "per100": -2.0, "jobs_per_res": 0.9523809523809523, "outside_share": 33.33333333333333, "cls": 2, "outside_cls": 1}
+    },
+    {
+      "name": "zero_residents",
+      "note": "No working residents: no jobs per working resident and no share outside, no division by zero.",
+      "inputs": {"j": 40, "r": 0, "i": 0, "pop": 60},
+      "expected": {"cin": 40, "cout": 0, "change": 40, "per100": 66.66666666666667, "jobs_per_res": null, "outside_share": null, "cls": 4, "outside_cls": null}
+    },
+    {
+      "name": "zero_population",
+      "inputs": {"j": 0, "r": 0, "i": 0, "pop": 0},
+      "expected": {"cin": 0, "cout": 0, "change": 0, "per100": null, "jobs_per_res": null, "outside_share": null, "cls": null, "outside_cls": null}
+    },
+    {
+      "name": "population_missing",
+      "note": "Commuting is known, population is not. The counts stand; per 100 and its class are null.",
+      "inputs": {"j": 500, "r": 400, "i": 300, "pop": null},
+      "expected": {"cin": 200, "cout": 100, "change": 100, "per100": null, "jobs_per_res": 1.25, "outside_share": 25.0, "cls": null, "outside_cls": 0}
+    },
+    {
+      "name": "missing_state_year",
+      "note": "Anchorage in 2024: Alaska has no LODES file, so every figure is null.",
+      "inputs": {"j": null, "r": null, "i": null, "pop": 291000},
+      "expected": {"cin": null, "cout": null, "change": null, "per100": null, "jobs_per_res": null, "outside_share": null, "cls": null, "outside_cls": null}
+    },
+    {
+      "name": "boundary_minus_15",
+      "inputs": {"j": 100, "r": 250, "i": 0, "pop": 1000},
+      "expected": {"cin": 100, "cout": 250, "change": -150, "per100": -15.0, "jobs_per_res": 0.4, "outside_share": 100.0, "cls": 1, "outside_cls": 4}
+    },
+    {
+      "name": "boundary_minus_5",
+      "inputs": {"j": 150, "r": 200, "i": 100, "pop": 1000},
+      "expected": {"cin": 50, "cout": 100, "change": -50, "per100": -5.0, "jobs_per_res": 0.75, "outside_share": 50.0, "cls": 2, "outside_cls": 2}
+    },
+    {
+      "name": "boundary_5",
+      "inputs": {"j": 200, "r": 150, "i": 100, "pop": 1000},
+      "expected": {"cin": 100, "cout": 50, "change": 50, "per100": 5.0, "jobs_per_res": 1.3333333333333333, "outside_share": 33.33333333333333, "cls": 2, "outside_cls": 1}
+    },
+    {
+      "name": "boundary_15",
+      "inputs": {"j": 350, "r": 200, "i": 150, "pop": 1000},
+      "expected": {"cin": 200, "cout": 50, "change": 150, "per100": 15.0, "jobs_per_res": 1.75, "outside_share": 25.0, "cls": 3, "outside_cls": 0}
+    }
+  ],
+  "classify": [
+    [-40, 0], [-15.000001, 0], [-15, 1], [-10, 1], [-5.000001, 1], [-5, 2], [0, 2], [5, 2],
+    [5.000001, 3], [15, 3], [15.000001, 4], [40, 4], [null, null]
+  ],
+  "outside_classify": [
+    [0, 0], [29.999999, 0], [30, 0], [30.000001, 1], [44.999999, 1], [45, 1], [60, 2], [75, 3], [75.000001, 4], [100, 4], [null, null]
+  ],
+  "cross_state": {
+    "note": "A Delaware resident working in Pennsylvania is in Pennsylvania's aux file only. A Pennsylvania resident working in Delaware is in Delaware's aux file only. Jobs and working residents each count the pair once, and national jobs equal national working residents.",
+    "files": {
+      "pa_main": [["42029", "42029", 500], ["42029", "42101", 200], ["42101", "42029", 300], ["42101", "42101", 1000]],
+      "pa_aux": [["42029", "10003", 50]],
+      "de_main": [["10003", "10003", 800]],
+      "de_aux": [["10003", "42029", 20]]
+    },
+    "missing_states": [],
+    "expected": {"42029": [750, 820, 500], "42101": [1300, 1200, 1000], "10003": [820, 850, 800]}
+  },
+  "missing_state": {
+    "note": "2022: Michigan has no file (Alaska has none either; it plays no part here). Ohio's aux file still holds Michigan residents who work in Ohio, but Ohio residents who work in Michigan are lost with Michigan's files. Counting one side and not the other would be lopsided, so every pair with a home or work county in Michigan is dropped. The 400 Michigan commuters leave 39095's jobs. Michigan counties get null totals.",
+    "year": 2022,
+    "files": {
+      "oh_main": [["39095", "39095", 1000], ["39095", "39173", 100], ["39173", "39095", 60], ["39173", "39173", 300]],
+      "oh_aux": [["39095", "26115", 400]]
+    },
+    "missing_states": ["26"],
+    "expected": {"39095": [1100, 1060, 1000], "39173": [360, 400, 300], "26115": [null, null, null]}
+  },
+  "top_flows": {
+    "note": "48453 is the county. The self pair and the 48209 to 48491 pair are left out. 48209 and 48491 tie at 500 and 48021 and 48491 tie at 200; the lower FIPS comes first.",
+    "fips": "48453",
+    "pairs": [["48453", "48453", 9000], ["48453", "48491", 500], ["48453", "48209", 500], ["48453", "48021", 300], ["48453", "48055", 10], ["48491", "48453", 200], ["48021", "48453", 200], ["48209", "48491", 999]],
+    "expected": [
+      {"direction": "in", "n": 3, "flows": [["48209", 500], ["48491", 500], ["48021", 300]]},
+      {"direction": "in", "n": 15, "flows": [["48209", 500], ["48491", 500], ["48021", 300], ["48055", 10]]},
+      {"direction": "out", "n": 15, "flows": [["48021", 200], ["48491", 200]]}
+    ]
+  },
+  "ms_share": {
+    "note": "Lucas County OH (39095): 30 of 200 out-commuters worked in Michigan in 2021, 2 of 200 worked in Alaska in 2016. 0.15 + 0.01 = 0.16, at or above the 0.02 flag. Michigan pairs in 2020 and Alaska pairs in 2015 are ignored.",
+    "pairs_by_year": {
+      "2015": [["02020", "39095", 777]],
+      "2016": [["39095", "39095", 1000], ["02020", "39095", 2], ["39173", "39095", 198]],
+      "2020": [["26115", "39095", 500], ["39173", "39095", 500]],
+      "2021": [["39095", "39095", 1000], ["26115", "39095", 30], ["39173", "39095", 170], ["39173", "39173", 500], ["39095", "39173", 99], ["26115", "39173", 1], ["26115", "26115", 100], ["26163", "26115", 50]]
+    },
+    "expected": [
+      {"fips": "39095", "ms_share": 0.16, "flag": true},
+      {"fips": "39173", "ms_share": 0.01, "flag": false},
+      {"fips": "26115", "ms_share": 0.0, "flag": false},
+      {"fips": "48453", "ms_share": 0.0, "flag": false}
+    ]
+  }
+}

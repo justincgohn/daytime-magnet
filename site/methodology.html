@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology: Daytime Magnet</title>
+  <meta name="description" content="How Daytime Magnet measures workday population change, and where the data comes from.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <p class="topline">
+      <a class="topline-author" href="https://justingohn.com">Justin C Gohn CRE MAI</a>
+      <span class="topline-sep" aria-hidden="true">·</span>
+      <a href="https://justingohn.com/builds.html">Builds</a>
+    </p>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div>
+          <p class="wordmark"><a href="./">Daytime Magnet</a></p>
+          <p class="dek">Which counties fill up on a workday, and which empty out?</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <header class="page-head">
+        <h1>Methodology and sources</h1>
+        <p class="dek">How each figure is built, and where the data comes from.</p>
+      </header>
+
+      <div class="prose">
+        <p>This page says how every figure on Daytime Magnet is built. It is written for appraisers, planners, brokers and reporters who need to cite a figure and defend it.</p>
+        <p>The same text is kept in <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/methodology.md">docs/methodology.md</a> in the code repository. Field-level detail for every published file is in <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/data-dictionary.md">docs/data-dictionary.md</a>. Full source addresses are in <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/data-sources.md">docs/data-sources.md</a>. The reasons for each choice are in the decision records in <a href="https://github.com/justincgohn/daytime-magnet/tree/main/docs/decisions">docs/decisions</a>.</p>
+        <p>The data on this page was built on <span data-meta="generated">December 13, 2026</span>. Commuting data runs from <span data-meta="years.first">2010</span> through <span data-meta="data_through.lodes">2024</span>. Population runs through <span data-meta="data_through.popest">2024</span>.</p>
+      </div>
+
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol>
+          <li><a href="#measure">The measure</a></li>
+          <li><a href="#classes">Classes</a></li>
+          <li><a href="#outside">Share who work outside the county</a></li>
+          <li><a href="#survey">Why the share is higher than survey figures</a></li>
+          <li><a href="#flows">Where workers come from and go</a></li>
+          <li><a href="#missing">Missing state years</a></li>
+          <li><a href="#geography">Geography</a></li>
+          <li><a href="#limits">Limits</a></li>
+          <li><a href="#sentences">Sentence rules</a></li>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#cite">How to cite</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose">
+        <h2 id="measure">The measure</h2>
+
+        <p>The site asks one question of each county: on a workday, does it fill up or empty out from commuting, and by how much?</p>
+
+        <p>The data is the Census Bureau's LEHD Origin-Destination Employment Statistics, version 8, called LODES. LODES links each job to the census block where the person works and the block where the person lives. The site uses job type JT01, primary jobs. That is one job per worker, the one that paid the most, so it is a count of workers. Both the main files (home and work in the same state) and the auxiliary files (home in another state) are used, so commutes across state lines count.</p>
+
+        <p>For a county and a year:</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>The figures and how each is worked out</caption>
+          <thead>
+            <tr><th scope="col">Figure</th><th scope="col">How it is worked out</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Jobs in the county</th><td>Workers whose primary job is in the county.</td></tr>
+            <tr><th scope="row">Working residents</th><td>Workers who live in the county.</td></tr>
+            <tr><th scope="row">Live and work in the county</th><td>Workers who do both.</td></tr>
+            <tr><th scope="row">Commute in</th><td>Jobs in the county minus those who live and work there.</td></tr>
+            <tr><th scope="row">Commute out</th><td>Working residents minus those who live and work there.</td></tr>
+            <tr><th scope="row">Workday change</th><td>Commute in minus commute out. Above zero, the county gains people on a workday. Below zero, it loses them.</td></tr>
+            <tr><th scope="row">Workday change per 100 residents</th><td>Workday change ÷ population on July 1 of the year × 100. The map's measure and the basis for every ranking.</td></tr>
+            <tr><th scope="row">Jobs per working resident</th><td>Jobs in the county ÷ working residents. Not shown when the county has no working residents.</td></tr>
+            <tr><th scope="row">Share who work outside the county</th><td>Commute out ÷ working residents × 100. The second map view.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>Workday change is the same as jobs in the county minus working residents. The people who live and work there cancel out. Dividing by population lets a county of 5,000 people sit beside a county of 5 million.</p>
+
+        <p>Population is the denominator, not working residents. Children, retirees and people without jobs stay home on a workday, and they are part of the county's daytime population too. The old version of this site divided by working residents, which made bedroom counties look emptier than they are.</p>
+
+        <h3 id="worked-example">A worked example</h3>
+
+        <p>Travis County, Texas, in 2024:</p>
+        <ul>
+          <li>Jobs in the county: <span data-county="48453 j 2024">911,453</span>.</li>
+          <li>Working residents: <span data-county="48453 r 2024">617,721</span>.</li>
+          <li>Live and work in the county: <span data-county="48453 i 2024">415,508</span>.</li>
+          <li>Commute in: <span data-county="48453 cin 2024">495,945</span>. Commute out: <span data-county="48453 cout 2024">202,213</span>.</li>
+          <li>Workday change: <span data-county="48453 change 2024">+293,732</span> people.</li>
+          <li>Population on July 1, 2024: <span data-county="48453 pop 2024">1,374,921</span>.</li>
+          <li>Workday change per 100 residents: <span data-county="48453 per100 2024">+21</span>. That falls in Strong draw.</li>
+          <li>Jobs per working resident: <span data-county="48453 jobs 2024">1.48</span>. Share of working residents who work outside the county: <span data-county="48453 outside 2024">32.7</span>%.</li>
+        </ul>
+
+        <p>The site writes that as: "On a workday in 2024, Travis County, TX gained about 290,000 people from commuting, 21 for every 100 residents. That is more than 98% of the 3,031 counties with data."</p>
+
+        <p>A bedroom county runs the other way. Charles County, Maryland, south of Washington, D.C., had a workday change of <span data-county="24017 change 2024">−39,683</span> in 2024, or <span data-county="24017 per100 2024">−23</span> per 100 residents. <span data-county="24017 outside 2024">80.7</span>% of its working residents work in another county. The site writes: "On a workday in 2024, Charles County, MD lost about 40,000 people from commuting, 23 for every 100 residents."</p>
+
+        <p>A detail view carries a small-number note when the county has fewer than 10,000 residents. For example: "Loving County, TX has fewer than 10,000 residents. With numbers this small, the noise the Census Bureau adds to LODES can move its figures a lot. With so few residents, a few hundred commuters move this figure a long way." The second sentence appears only when the figure per 100 residents is over 100 in size, up or down.</p>
+
+        <h2 id="classes">Classes</h2>
+
+        <p>The map puts each county in one of five classes by its workday change per 100 residents. The cut points are fixed for every year, so a color means the same thing in 2010 and in 2024.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>Workday change classes, per 100 residents</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Workday change per 100 residents</th><th scope="col" class="num">Share of counties, 2024</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Strong bedroom</th><td>Below <span data-meta="classes.change.0">-15</span></td><td class="num"><span data-share="change 2024 0">23.7</span>%</td></tr>
+            <tr><th scope="row">Bedroom</th><td><span data-meta="classes.change.0">-15</span> up to, not including, <span data-meta="classes.change.1">-5</span></td><td class="num"><span data-share="change 2024 1">39.1</span>%</td></tr>
+            <tr><th scope="row">About even</th><td><span data-meta="classes.change.1">-5</span> to <span data-meta="classes.change.2">5</span>, both included</td><td class="num"><span data-share="change 2024 2">26.4</span>%</td></tr>
+            <tr><th scope="row">Draw</th><td>Above <span data-meta="classes.change.2">5</span>, up to and including <span data-meta="classes.change.3">15</span></td><td class="num"><span data-share="change 2024 3">7.5</span>%</td></tr>
+            <tr><th scope="row">Strong draw</th><td>Above <span data-meta="classes.change.3">15</span></td><td class="num"><span data-share="change 2024 4">3.3</span>%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="source-line">Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES) 8, primary jobs (JT01); Population Estimates Program, county intercensal 2010 to 2020 and Vintage 2025. Data through 2024.</p>
+
+        <p>A value exactly on a cut goes to the class nearer zero. So exactly -15 is Bedroom, exactly 15 is Draw, and exactly -5 or 5 is About even.</p>
+
+        <p>The cuts are symmetric, because the same gain or loss should get the same weight. They were checked against the 2010, 2020 and 2024 distributions before the map was built. Most counties lose people on a workday: jobs gather in fewer counties than homes do. So the draw classes hold fewer counties, but those counties hold many of the nation's jobs. Decision record <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/decisions/0001-workday-change-per-100-residents.md">0001</a> has the tables for all three years.</p>
+
+        <p>Brick marks a county that fills up. Slate marks one that empties. About even is a pale neutral. The two end classes are held to a contrast of 3:1 against the page, in light and dark mode. The three middle classes are fills with a thin county border, so they are not held to that floor. A pale county is still drawn with its border.</p>
+
+        <p>A county with no figures for the year is drawn with a diagonal hatch, not a color, and its label says "Not available".</p>
+
+        <h2 id="outside">Share who work outside the county</h2>
+
+        <p>The second map view shows the share of a county's working residents whose primary job is in another county. It describes an amount, not a direction, so its classes are numbered and never called draw or bedroom. It uses one slate hue, darker for a higher share.</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Table, scrolls sideways">
+        <table class="data-table">
+          <caption>Classes for the share who work outside the county</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Share of working residents</th><th scope="col" class="num">Share of counties, 2024</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1</th><td><span data-meta="classes.outside.0">30</span>% or under</td><td class="num"><span data-share="outside 2024 0">4.1</span>%</td></tr>
+            <tr><th scope="row">2</th><td>Over <span data-meta="classes.outside.0">30</span>% to <span data-meta="classes.outside.1">45</span>%</td><td class="num"><span data-share="outside 2024 1">14.3</span>%</td></tr>
+            <tr><th scope="row">3</th><td>Over <span data-meta="classes.outside.1">45</span>% to <span data-meta="classes.outside.2">60</span>%</td><td class="num"><span data-share="outside 2024 2">26.4</span>%</td></tr>
+            <tr><th scope="row">4</th><td>Over <span data-meta="classes.outside.2">60</span>% to <span data-meta="classes.outside.3">75</span>%</td><td class="num"><span data-share="outside 2024 3">36.1</span>%</td></tr>
+            <tr><th scope="row">5</th><td>Over <span data-meta="classes.outside.3">75</span>%</td><td class="num"><span data-share="outside 2024 4">19.2</span>%</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="source-line">Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES) 8, primary jobs (JT01); Population Estimates Program, county intercensal 2010 to 2020 and Vintage 2025. Data through 2024.</p>
+
+        <p>A value exactly on a break goes to the lower class. The breaks were set from the 2010, 2020 and 2024 distributions. A first set, 20, 35, 50 and 65, put under 3% of counties in the lowest class in all three years, so it was dropped.</p>
+
+        <h3 id="nation">The nation</h3>
+
+        <p>The main page opens with a sentence for the nation. It sums every county with data that year. Workers outside their county are the sum of commute out. All workers are the sum of working residents. In 2024 that is <span data-national="2024 outside">65,290,722</span> of <span data-national="2024 total">136,866,960</span> workers, or <span data-national="2024 share">47.7</span>%. The site writes it as a whole percent:</p>
+        <blockquote><p>In 2024, Census job records show about 65 million U.S. workers, 48% of all workers, working in a county other than the one they live in. New York County, NY gained the most: about 1.6 million people on a workday. Excludes Alaska and Michigan.</p></blockquote>
+
+        <h2 id="survey">Why the share is higher than survey figures</h2>
+
+        <p>The Census Bureau's survey figure is much lower. In the 2024 American Community Survey 1-year estimates, table <a href="https://data.census.gov/table/ACSDT1Y2024.B08007">B08007</a>, about 42 million of about 165 million workers age 16 and over worked outside their county of residence. That is 25.6%. LODES gives 47.7% for the same year. The two count different things:</p>
+
+        <ul>
+          <li>LODES counts jobs where the employer reports them, from state unemployment insurance records. Some employers report jobs for several sites under one address, often a head office. Those jobs count in the head office's county, even when the person works somewhere else.</li>
+          <li>LODES keeps one job per worker, the one that paid the most. For a person with two jobs, that job can be in another county even when the person spends more hours at a job near home.</li>
+          <li>A remote worker counts at the employer's address in LODES. The survey counts a person who worked from home as working in their home county.</li>
+          <li>The survey asks people where they worked last week. LODES counts jobs held at the start of the second quarter, wherever the employer placed them.</li>
+          <li>The survey includes the self-employed, who mostly work near home. LODES leaves them out.</li>
+        </ul>
+
+        <p>The survey figure is an estimate with a margin of error. Neither number is wrong. LODES says where jobs are reported. The survey says where people went to work in one week. This site uses LODES because it covers every county pair every year, down to the block.</p>
+
+        <h2 id="flows">Where workers come from and go</h2>
+
+        <p>For each county and year, the build keeps the top 15 partner counties each way: where its workers live, and where its residents work. The county itself is left out. Ties are broken by county code. Decision record <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/decisions/0004-flows-loaded-per-county.md">0004</a> covers the files.</p>
+
+        <ul>
+          <li>The map draws a line from the selected county to each of those top 15 counties, for the direction chosen. Line width shows the number of workers.</li>
+          <li>The two tables in the county detail show the top 10 counties each way with 10 or more workers. Smaller flows are left out of the rows, because the noise LODES adds makes them unreliable.</li>
+          <li>The last row, "All other counties", is the total commute in or out minus the rows shown, so the rows add up to the total.</li>
+        </ul>
+
+        <p>Lines and tables follow the year on the slider.</p>
+
+        <h2 id="missing">Missing state years</h2>
+
+        <p>Three states are missing in some years. Alaska has no LODES files from <span data-meta="missing.02.0">2017</span>. Michigan has none from <span data-meta="missing.26.0">2022</span>. Massachusetts is missing in <span data-meta="missing.25.0">2010</span> only. The Census server has Massachusetts files for 2010, but they are stubs: the main file holds 4 rows. The build counts a main file under 10,000 bytes as missing. This was checked on the Census server on December 13, 2026, and the build stops if a check disagrees.</p>
+
+        <ul>
+          <li>In those years, that state's counties show "Not available" on the map and in the detail. They are left out of rankings, percentiles and the national sentence, which names the states it excludes. There are <span data-count="counties">3,144</span> counties in all. <span data-count="with-data 2010">3,130</span> have figures in 2010, <span data-count="with-data 2020">3,114</span> in 2020 and <span data-count="with-data 2024">3,031</span> in 2024. The rank sentence names the count it ranks among.</li>
+          <li>The national sentence for 2010 ends "Excludes Massachusetts." A Massachusetts county in 2010 reads: "Figures for Middlesex County, MA are not available for 2010. The first year with figures is 2011." Its commuting chart leaves a gap at 2010.</li>
+          <li>A link to a county and year with no figures opens the county with a sentence that names the last year with figures. That year is a button. For example: "Figures for Anchorage Municipality, AK are not available for 2024. The last year with figures is 2016."</li>
+        </ul>
+
+        <p>A missing state also changes its neighbors. A commute between a missing state and another state sits in the missing state's files, so it is lost both ways: residents who work in that state, and that state's residents who work across the line.</p>
+
+        <p>So each county carries a share: the share of its out-commuters who worked in Michigan in 2021 or in Alaska in 2016, added together. A county at 2% or more is flagged. <span data-count="flagged">16</span> counties are flagged, in Indiana, Ohio and Wisconsin. For a flagged county:</p>
+
+        <ul>
+          <li>The detail carries a note, but only in Michigan's missing years. Alaska alone never sets it off.</li>
+          <li>The commuting chart marks 2022 with a dashed line, where the lines step down.</li>
+          <li>The chart's title compares the first year with 2021, the last year before the step.</li>
+          <li>The county stays in the rankings.</li>
+        </ul>
+
+        <p><span data-top="39095 ms count">Lucas County, Ohio</span>, which holds Toledo, has the most commuters affected: <span data-affected="39095 ms">about 9,300</span>, or <span data-flag="39095">15%</span> of its out-commuters, worked in Michigan or Alaska. <span data-top="55037 ms share">Florence County, Wisconsin</span> has the largest share, <span data-flag="55037">60%</span>. The count is the share times the county's commute out in 2021. In 2023 its note reads: "Commutes between Lucas County, OH and Michigan are left out for 2023, because Michigan has no LODES data that year. In the last years with data, 15% of its residents who worked outside the county worked in Michigan or Alaska." Its chart title reads: "Lucas County, OH gained about 19,000 people on a workday in 2010 and about 8,600 in 2021." In 2024 the site writes: "On a workday in 2024, Lucas County, OH stayed about even: commuting changed its population by 0.6 for every 100 residents." That figure leaves out its commutes with Michigan.</p>
+
+        <p>Massachusetts in 2010 works the same way, for one year. Each county carries a second share: the share of its out-commuters who worked in Massachusetts in 2011, the first year after the gap. A county at 2% or more gets a note in 2010 only. <span data-count="gap-flagged">34</span> counties get it, in Connecticut, Maine, New Hampshire, New York, Rhode Island and Vermont. Their charts get no dashed line, and the Michigan rules above do not apply to them. Among them, <span data-top="44007 gap share">Providence County, Rhode Island</span> has the largest share, <span data-gap="44007">52%</span>, and <span data-top="44007 gap count">Providence</span> also has the most commuters affected, <span data-affected="44007 gap">about 45,000</span>, the share times its 2011 commute out. Its 2010 note reads: "Commutes between Providence County, RI and Massachusetts are left out for 2010, because Massachusetts has no LODES data that year. In 2011, the first year after the gap, 52% of its residents who worked outside the county worked in Massachusetts."</p>
+
+        <p>The years start in 2010 because several states have no files before then, and 2010 itself lacks Massachusetts. Decision record <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/decisions/0002-years-and-missing-states.md">0002</a> covers the years and the flag.</p>
+
+        <h2 id="geography">Geography</h2>
+
+        <p>The site uses the 2023 county set: <span data-count="counties">3,144</span> counties and county equivalents in the 50 states and D.C., with Connecticut's nine planning regions in place of its old counties. The map shapes are the Census cartographic boundary file for 2023, the same file Building Gap uses.</p>
+
+        <p>LODES 8 places every year on 2020 census blocks, so county lines do not move from year to year. Each block is given its county through the <code>cty</code> column of its state's LODES geography crosswalk. The first five digits of a block code are never used. That matters for Connecticut, where the 2020 block codes still start with the old county codes, but the crosswalk gives planning regions. Connecticut has figures for every year.</p>
+
+        <p>Population uses the same Connecticut planning region handling as Building Gap, so the series has no break at 2020. Decision record <a href="https://github.com/justincgohn/daytime-magnet/blob/main/docs/decisions/0003-county-set-and-crosswalk.md">0003</a> covers the county set.</p>
+
+        <h2 id="limits">Limits</h2>
+
+        <p>The measure is simple on purpose, so anyone can check it. These are the things it leaves out:</p>
+
+        <ul>
+          <li>Remote work. LODES places a job at the employer's reported work site. A remote worker counts as commuting to that site. From 2020 on, counties with large employers' offices show more inflow than real workdays bring. The commuting chart marks 2020 with the note "Remote workers count at their employer's address".</li>
+          <li>Coverage. LODES covers wage and salary jobs in state unemployment insurance records, plus federal civilian jobs. It leaves out the self-employed, the military and informal work.</li>
+          <li>Workers only. Shoppers, students, visitors and tourists are not in it.</li>
+          <li>Every workday. The measure assumes every worker commutes every workday. Part-time and shift work are not adjusted.</li>
+          <li>Noise. The Census Bureau adds noise to LODES to protect privacy. Small flows are unreliable. Tables show flows of 10 workers or more, and counties under 10,000 residents carry a note.</li>
+          <li>Timing. Population is a July 1 estimate. Jobs are counted at the start of the second quarter, April to June.</li>
+          <li>Missing state years. Alaska from 2017, Michigan from 2022 and Massachusetts in 2010, with the effect on neighbors described under <a href="#missing">Missing state years</a>.</li>
+          <li>Job location. Some jobs are reported at a firm's head office rather than where the person works. See <a href="#survey">Why the share is higher than survey figures</a>.</li>
+        </ul>
+
+        <h2 id="sentences">Sentence rules</h2>
+
+        <p>Every sentence on the site is written in the browser by fixed rules from the same figures shown beside it. No AI model writes them. The rules live in one file, <a href="https://github.com/justincgohn/daytime-magnet/blob/main/site/js/rules.js">site/js/rules.js</a>.</p>
+
+        <h3 id="sentence-direction">Direction comes from the class</h3>
+        <ul>
+          <li>Draw and Strong draw say the county "gained" people from commuting.</li>
+          <li>Bedroom and Strong bedroom say it "lost" them.</li>
+          <li>About even says it "stayed about even", and gives the change per 100 residents only.</li>
+        </ul>
+        <p>The words carry the direction, so per 100 residents is written without a sign in a sentence. Tables and figures show the sign.</p>
+
+        <h3 id="sentence-rounding">Rounding</h3>
+        <ul>
+          <li>People in a sentence: "about" and two significant figures at 100 and up, such as "about 290,000". The exact count under 100.</li>
+          <li>1 million and up: millions, such as "about 1.6 million" or "about 65 million".</li>
+          <li>Per 100 residents: one decimal under 10, such as 0.6. A whole number at 10 and over, such as 21.</li>
+          <li>The national share: a whole percent, such as "48% of all workers".</li>
+          <li>Percentiles: whole numbers, rounded down.</li>
+          <li>The figures row and the tables show whole counts in full, such as 911,453.</li>
+        </ul>
+
+        <h3 id="sentence-rank">Rank</h3>
+        <p>The rank sentence says where the county stands by workday change per 100 residents among counties with data that year. "More than X%" is the share of other counties with a lower value, rounded down so it stays true. Ties do not count as lower. The top county reads "the highest", the bottom "the lowest", and a share under 1% "near the bottom". The count of counties with data is always named. For example: "That is more than 98% of the 3,031 counties with data."</p>
+
+        <h3 id="sentence-nation">The national sentence</h3>
+        <p>The national sentence gives workers outside their home county, the share of all workers as a whole percent, and the county that gained the most people. When a state has no data that year, a last sentence names it: "Excludes Massachusetts." in 2010, "Excludes Alaska." from 2017 to 2021, and "Excludes Alaska and Michigan." from 2022.</p>
+
+        <h3 id="sentence-notes">Notes</h3>
+        <p>The small-number note, the missing-state note and the "not available" sentence are written by the same file. Their wording is quoted above.</p>
+
+        <h2 id="sources">Sources</h2>
+
+        <p>All data come from the U.S. Census Bureau. Every file is public and free to reuse. The build fetches them with a generic User-Agent and caches them outside the repository.</p>
+
+        <div class="source-list">
+          <section class="source-item">
+            <h3 class="source-name">LEHD Origin-Destination Employment Statistics (LODES) 8, primary jobs (JT01)</h3>
+            <p class="source-publisher">U.S. Census Bureau</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://lehd.ces.census.gov/data/lodes/LODES8/">lehd.ces.census.gov/data/lodes/LODES8/</a></dd>
+              <dt>Used for</dt><dd>Origin-destination main and auxiliary files, workplace totals for the build's checks, and the geography crosswalk for each state</dd>
+              <dt>Data through</dt><dd><span data-meta="data_through.lodes">2024</span>, checked on the server on December 13, 2026</dd>
+            </dl>
+          </section>
+          <section class="source-item">
+            <h3 class="source-name">Population Estimates Program, county intercensal 2010 to 2020 and Vintage 2025</h3>
+            <p class="source-publisher">U.S. Census Bureau</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://www2.census.gov/programs-surveys/popest/datasets/">www2.census.gov/programs-surveys/popest/datasets/</a></dd>
+              <dt>Used for</dt><dd>Population on July 1, the denominator for per 100 residents. The intercensal series ties to the 2020 census, so there is no false step at 2020.</dd>
+              <dt>Data through</dt><dd><span data-meta="data_through.popest">2024</span>, the last year with commuting data</dd>
+            </dl>
+          </section>
+          <section class="source-item">
+            <h3 class="source-name">Cartographic boundary file, counties, 2023, 1:20,000,000</h3>
+            <p class="source-publisher">U.S. Census Bureau</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_20m.zip">www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_county_20m.zip</a></dd>
+              <dt>Used for</dt><dd>The county map, simplified into TopoJSON</dd>
+              <dt>Data through</dt><dd>2023 boundaries</dd>
+            </dl>
+          </section>
+          <section class="source-item">
+            <h3 class="source-name">American Community Survey 1-year estimates, 2024, table B08007</h3>
+            <p class="source-publisher">U.S. Census Bureau</p>
+            <dl class="source-facts">
+              <dt>Link</dt><dd><a href="https://data.census.gov/table/ACSDT1Y2024.B08007">data.census.gov/table/ACSDT1Y2024.B08007</a></dd>
+              <dt>Used for</dt><dd>The survey comparison on this page only. No map or chart uses it.</dd>
+              <dt>Data through</dt><dd>2024, read from the Census summary file on December 13, 2026</dd>
+            </dl>
+          </section>
+        </div>
+
+        <p>Every chart and table on the main page carries a source line in this form: "Source: U.S. Census Bureau, LEHD Origin-Destination Employment Statistics (LODES) 8, primary jobs (JT01); Population Estimates Program, county intercensal 2010 to 2020 and Vintage 2025. Data through 2024." The flow tables use LODES alone, so their line names LODES only.</p>
+
+        <h2 id="cite">How to cite</h2>
+
+        <p>Use the "Cite this view" box at the foot of the main page. It writes one line for the view on screen, with the county, the year, the view if it is not the default, the author and a link that opens the same view. The link always carries the year, so it shows the same year after new data is added.</p>
+
+        <p>A county:</p>
+        <blockquote><p>Daytime Magnet: Travis County, TX, 2024. By Justin C Gohn CRE MAI. https://justincgohn.github.io/daytime-magnet/?county=48453&amp;year=2024</p></blockquote>
+
+        <p>A county in the second view, showing where its residents work:</p>
+        <blockquote><p>Daytime Magnet: Charles County, MD, 2024, share of working residents who work outside the county. By Justin C Gohn CRE MAI. https://justincgohn.github.io/daytime-magnet/?county=24017&amp;year=2024&amp;view=outside&amp;flow=out</p></blockquote>
+
+        <p>The nation:</p>
+        <blockquote><p>Daytime Magnet: United States, 2024. By Justin C Gohn CRE MAI. https://justincgohn.github.io/daytime-magnet/?year=2024</p></blockquote>
+
+        <p>In a link, <code>county</code> is a 5-digit county code, or left out for the nation. <code>year</code> is the year. <code>view=outside</code> opens the share who work outside the county. <code>flow=out</code> shows where the county's residents work instead of where its workers live.</p>
+
+        <p>The "Print or save as PDF" button prints the view on letter paper, with its charts, source lines and the citation. The search box, the slider and the buttons are left off the page.</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p class="byline">By <a href="https://justingohn.com">Justin C Gohn CRE MAI</a></p>
+      <p><a href="./">Back to the map</a></p>
+      <p>Code and documentation: <a href="https://github.com/justincgohn/daytime-magnet">github.com/justincgohn/daytime-magnet</a></p>
+    </footer>
+  </div>
+</body>
+</html>
