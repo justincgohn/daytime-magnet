@@ -27,3 +27,10 @@ data/processed/
 
 # Working notes, never committed
 .superpowers/
+
+# Build notes, kept on this Mac only
+CLAUDE.md
+spec.md
+docs/plans/
+docs/specs/
+.superpowers/
